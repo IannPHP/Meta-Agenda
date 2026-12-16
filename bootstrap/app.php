@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.only' => \App\Http\Middleware\EnsureIsAdmin::class,
         ]);
+
+        // Sem esta linha, quem acessa uma página protegida sem estar logado
+        // (ou com a sessão expirada) recebia erro 500 "Route [login] not defined".
+        $middleware->redirectGuestsTo(fn () => route('login.coordenador'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

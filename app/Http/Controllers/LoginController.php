@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
-use App\Http\Requests\LoginUserRequest;
 use App\Models\Coordenador;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -21,9 +20,14 @@ class LoginController extends Controller
         $request->validated();
 
         $authenticated = Auth::guard('coordenador')->attempt([
-            'cpf' => $request->cpf,
+            // aceita CPF digitado com ou sem pontuação (000.000.000-00)
+            'cpf' => preg_replace('/\D/', '', (string) $request->cpf),
             'password' => $request->password,
         ]);
+
+        if ($authenticated) {
+            $request->session()->regenerate();
+        }
 
         if (!$authenticated) {
             return back()
@@ -49,9 +53,11 @@ class LoginController extends Controller
         return redirect()->route('dashboard.index');
     }
 
-    public function destroy()
+    public function destroy(\Illuminate\Http\Request $request)
     {
         Auth::guard('coordenador')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()
             ->route('login.coordenador')

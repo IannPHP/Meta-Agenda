@@ -17,13 +17,17 @@ class NotificacaoSeeder extends Seeder
                 'turma_id' => 1,
                 'titulo' => 'Aula cancelada',
                 'mensagem' => 'Não haverá aula na terça-feira.',
-                'tipo' => 'Urgente'
+                'tipo' => 'Urgente',
+                'created_at' => now(),
+                'updated_at' => now(),
             ],
             [
                 'turma_id' => 1,
                 'titulo' => 'Inscrição Monitoria',
                 'mensagem' => 'Inscrições abertas até dia 20.',
-                'tipo' => 'Institucional'
+                'tipo' => 'Institucional',
+                'created_at' => now(),
+                'updated_at' => now(),
             ]
         ]);
     }

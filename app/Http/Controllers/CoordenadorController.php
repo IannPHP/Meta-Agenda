@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Alocacao;
+use App\Models\Curso;
 use App\Models\Disciplina;
 use App\Models\Notificacao;
 use App\Models\Professor;
@@ -18,9 +19,25 @@ class CoordenadorController extends Controller
         return Auth::guard('coordenador')->user();
     }
 
+    /**
+     * Cursos que o usuário logado pode gerenciar.
+     * - Coordenação (is_admin): todos os cursos, inclusive os recém-criados.
+     * - Coordenador de curso: apenas os cursos vinculados a ele.
+     */
+    private function cursosPermitidos()
+    {
+        $user = $this->coordenador();
+
+        if ($user->is_admin) {
+            return Curso::orderBy('nome')->get();
+        }
+
+        return $user->cursos;
+    }
+
     private function cursosIds()
     {
-        return $this->coordenador()->cursos->pluck('id');
+        return $this->cursosPermitidos()->pluck('id');
     }
 
     // DASHBOARD
@@ -28,6 +45,9 @@ class CoordenadorController extends Controller
     {
         $coordenador = $this->coordenador()->load('cursos');
         $cursosIds   = $this->cursosIds();
+        if ($coordenador->is_admin) {
+            $coordenador->setRelation('cursos', $this->cursosPermitidos());
+        }
 
         $totalAlocacoes   = Alocacao::whereHas('turmas', fn($q) => $q->whereIn('curso_id', $cursosIds))->count();
         $totalTurmas      = Turma::whereIn('curso_id', $cursosIds)->count();
@@ -52,7 +72,7 @@ class CoordenadorController extends Controller
     {
         $cursosIds = $this->cursosIds();
         $turmas    = Turma::with('curso')->whereIn('curso_id', $cursosIds)->get();
-        $cursos    = $this->coordenador()->cursos;
+        $cursos    = $this->cursosPermitidos();
         return view('coordenador.turmas', compact('turmas', 'cursos'));
     }
 
@@ -63,8 +83,12 @@ class CoordenadorController extends Controller
             'turno'    => 'required|string',
             'curso_id' => 'required|exists:cursos,id',
         ]);
-        if (!$this->cursosIds()->contains($request->curso_id)) {
+        if (!$this->cursosIds()->contains((int) $request->curso_id)) {
             return back()->with('error', 'Sem permissão para este curso.');
+        }
+        $existe = Turma::where($request->only('curso_id', 'semestre', 'turno'))->exists();
+        if ($existe) {
+            return back()->with('error', 'Já existe uma turma com esse curso, semestre e turno.');
         }
         Turma::create($request->only('semestre', 'turno', 'curso_id'));
         return back()->with('success', 'Turma criada com sucesso!');
@@ -73,6 +97,14 @@ class CoordenadorController extends Controller
     public function updateTurma(Request $request, $id)
     {
         $turma = Turma::whereIn('curso_id', $this->cursosIds())->findOrFail($id);
+        $request->validate([
+            'semestre' => 'required|string|max:50',
+            'turno'    => 'required|string',
+            'curso_id' => 'required|exists:cursos,id',
+        ]);
+        if (!$this->cursosIds()->contains((int) $request->curso_id)) {
+            return back()->with('error', 'Sem permissão para este curso.');
+        }
         $turma->update($request->only('semestre', 'turno', 'curso_id'));
         return back()->with('success', 'Turma atualizada!');
     }
@@ -92,6 +124,7 @@ class CoordenadorController extends Controller
 
     public function storeProfessor(Request $request)
     {
+        $request->merge(['cpf' => preg_replace('/\D/', '', (string) $request->cpf)]);
         $request->validate([
             'nome' => 'required|string|max:150',
             'cpf'  => 'required|string|size:11|unique:professores,cpf',
@@ -103,6 +136,7 @@ class CoordenadorController extends Controller
     public function updateProfessor(Request $request, $id)
     {
         $prof = Professor::findOrFail($id);
+        $request->merge(['cpf' => preg_replace('/\D/', '', (string) $request->cpf)]);
         $request->validate([
             'nome' => 'required|string|max:150',
             'cpf'  => 'required|string|size:11|unique:professores,cpf,' . $id,
@@ -122,7 +156,7 @@ class CoordenadorController extends Controller
     {
         $cursosIds   = $this->cursosIds();
         $disciplinas = Disciplina::with('curso')->whereIn('curso_id', $cursosIds)->get();
-        $cursos      = $this->coordenador()->cursos;
+        $cursos      = $this->cursosPermitidos();
         return view('coordenador.disciplinas', compact('disciplinas', 'cursos'));
     }
 
@@ -132,7 +166,7 @@ class CoordenadorController extends Controller
             'nome'     => 'required|string|max:150',
             'curso_id' => 'required|exists:cursos,id',
         ]);
-        if (!$this->cursosIds()->contains($request->curso_id)) {
+        if (!$this->cursosIds()->contains((int) $request->curso_id)) {
             return back()->with('error', 'Sem permissão para este curso.');
         }
         Disciplina::create($request->only('nome', 'curso_id'));
@@ -142,6 +176,13 @@ class CoordenadorController extends Controller
     public function updateDisciplina(Request $request, $id)
     {
         $disc = Disciplina::whereIn('curso_id', $this->cursosIds())->findOrFail($id);
+        $request->validate([
+            'nome'     => 'required|string|max:150',
+            'curso_id' => 'required|exists:cursos,id',
+        ]);
+        if (!$this->cursosIds()->contains((int) $request->curso_id)) {
+            return back()->with('error', 'Sem permissão para este curso.');
+        }
         $disc->update($request->only('nome', 'curso_id'));
         return back()->with('success', 'Disciplina atualizada!');
     }
@@ -222,6 +263,15 @@ class CoordenadorController extends Controller
     public function updateAlocacao(Request $request, $id)
     {
         $alocacao = Alocacao::findOrFail($id);
+        $request->validate([
+            'disciplina_id' => 'required|exists:disciplinas,id',
+            'professor_id'  => 'required|exists:professores,id',
+            'sala_id'       => 'required|exists:salas,id',
+            'dia_semana'    => 'required|string',
+            'hora_inicio'   => 'required',
+            'hora_fim'      => 'required|after:hora_inicio',
+            'turmas'        => 'required|array|min:1',
+        ]);
         $conflito = $this->verificarConflito(
             $request->professor_id, $request->sala_id,
             $request->turmas ?? [], $request->dia_semana,

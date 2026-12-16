@@ -13,9 +13,9 @@ class ProfessorSeeder extends Seeder
     public function run()
     {
         \App\Models\Professor::insert([
-            ['nome' => 'Ricardo Almeida' , 'cpf' => '111.111.111-11'],
-            ['nome' => 'Helena Costa', 'cpf' => '222.222.222-22'],
-            ['nome' => 'Marcos Silveira',  'cpf' => '333.333.333-33'],
+            ['nome' => 'Ricardo Almeida' , 'cpf' => '11111111111'],
+            ['nome' => 'Helena Costa', 'cpf' => '22222222222'],
+            ['nome' => 'Marcos Silveira',  'cpf' => '33333333333'],
         ]);
     }
 }
