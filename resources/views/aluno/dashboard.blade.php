@@ -19,7 +19,7 @@
     <!-- Header -->
     <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-[#171a4a] text-white shadow-sm">
         <div class="flex flex-col">
-            <span class="text-xl font-extrabold tracking-tight">MetaAgenda</span>
+            <span class="text-xl font-extrabold tracking-tight"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></span>
             <span class="text-[10px] font-medium uppercase tracking-wider opacity-70">{{ $turma->curso->nome ?? '' }}</span>
         </div>
         <form method="POST" action="{{ route('aluno.logout') }}">

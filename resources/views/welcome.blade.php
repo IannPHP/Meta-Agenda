@@ -146,7 +146,7 @@
     <header class="fixed top-0 z-50 w-full bg-white dark:bg-slate-950 flex justify-between items-center px-4 h-16 shadow-sm border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[#171a4a] dark:text-white" data-icon="school">school</span>
-            <h1 class="font-manrope text-[#171a4a] dark:text-white font-black text-xl tracking-tighter">MetaAgenda</h1>
+            <h1 class="font-manrope text-[#171a4a] dark:text-white font-black text-xl tracking-tighter"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></h1>
         </div>
         <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
             <span class="material-symbols-outlined text-slate-500 text-sm" data-icon="person">person</span>

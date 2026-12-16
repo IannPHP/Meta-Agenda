@@ -46,7 +46,7 @@
         <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings:'FILL' 1">school</span>
             <div>
-                <span class="text-base font-extrabold text-white tracking-tight">MetaAgenda</span>
+                <span class="text-base font-extrabold text-white tracking-tight"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></span>
                 <p class="text-[10px] font-medium text-white/60 uppercase tracking-widest -mt-0.5">Consulta Acadêmica</p>
             </div>
         </div>

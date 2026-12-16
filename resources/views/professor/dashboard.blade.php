@@ -41,7 +41,7 @@
     <!-- Header -->
     <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-[#1a3a1a] text-white shadow-sm border-b border-white/10">
         <div class="flex flex-col">
-            <span class="text-xl font-extrabold tracking-tight text-white">MetaAgenda</span>
+            <span class="text-xl font-extrabold tracking-tight text-white"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></span>
             <span class="text-[10px] font-medium uppercase tracking-wider opacity-70">Professor</span>
         </div>
         <form method="POST" action="{{ route('professor.logout') }}">

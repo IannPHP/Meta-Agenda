@@ -143,7 +143,7 @@
                 <div class="inline-flex items-center justify-center w-20 h-20 bg-primary-container rounded-2xl mb-lg shadow-lg">
                     <span class="material-symbols-outlined text-white text-4xl" data-icon="school">school</span>
                 </div>
-                <h1 class="font-h1 text-h1 text-primary-container tracking-tighter mb-xs">MetaAgenda</h1>
+                <h1 class="font-h1 text-h1 text-primary-container tracking-tighter mb-xs"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></h1>
                 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Portal de Coordenação</p>
             </div>
             <div class="bg-surface-container-lowest p-xl rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-outline-variant/30">

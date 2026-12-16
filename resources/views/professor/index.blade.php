@@ -33,7 +33,7 @@
             <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mx-auto mb-4">
                 <span class="ms ms-fill text-white text-3xl">school</span>
             </div>
-            <h1 class="text-3xl font-extrabold text-white tracking-tight">MetaAgenda</h1>
+            <h1 class="text-3xl font-extrabold text-white tracking-tight"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></h1>
             <p class="text-brand-200 text-sm mt-1 font-medium">Acesso do Professor</p>
         </div>
 

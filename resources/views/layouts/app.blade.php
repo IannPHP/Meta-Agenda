@@ -51,7 +51,7 @@
             <span class="ms text-white text-sm ms-fill">school</span>
         </div>
         <div>
-            <span class="font-extrabold text-brand-900 text-base tracking-tight">MetaAgenda</span>
+            <span class="font-extrabold text-brand-900 text-base tracking-tight"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></span>
             <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-widest -mt-0.5">@yield('sidebar-role', 'Sistema')</p>
         </div>
     </div>
