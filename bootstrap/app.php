@@ -44,4 +44,21 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return redirect($destino);
         });
+
+        // "419 Page Expired": formulário enviado de uma página antiga (voltar no navegador
+        // depois de sair ou de entrar em outra área, ou página aberta por muito tempo).
+        // Em vez do erro, volta para a página com um aviso para tentar de novo.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
+            if ($e->getStatusCode() !== 419 || $request->expectsJson()) {
+                return null;
+            }
+            if (str_ends_with($request->path(), 'logout')) {
+                return redirect('/');
+            }
+            $voltar = url()->previous() ?: url('/');
+
+            return redirect($voltar)
+                ->withInput($request->except(['_token', 'password', 'password_confirmation', 'senha']))
+                ->with('error', 'A página tinha ficado desatualizada. Confira os dados e tente de novo.');
+        });
     })->create();
