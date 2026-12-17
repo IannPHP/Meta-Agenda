@@ -13,3 +13,16 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{ asset('fonts/material-symbols-outlined.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/material-symbols-rounded.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/icones.css') }}">
+<script>
+  (function () {
+    var ok = function () { document.documentElement.classList.add('icones-ok'); };
+    if (!document.fonts || !document.fonts.load) return ok();
+    Promise.all([
+      document.fonts.load('24px "Material Symbols Outlined"', 'home'),
+      document.fonts.load('24px "Material Symbols Rounded"', 'home')
+    ]).then(ok, ok);
+  })();
+</script>

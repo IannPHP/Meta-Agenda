@@ -9,7 +9,6 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <script>
         tailwind.config = {
             theme: {
@@ -35,6 +34,11 @@
         .sidebar-link.active .ms { color: #4338ca; }
         input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif !important; }
         .modal-overlay { backdrop-filter: blur(4px); }
+        /* Celular: tabelas largas rolam de lado dentro do cartão em vez de estourar a tela */
+        @media (max-width: 1023px) {
+            main table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            main table th, main table td { white-space: nowrap; }
+        }
         @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .animate-in { animation: fadeIn .25s ease forwards; }
         @keyframes slideIn { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }
@@ -45,7 +49,10 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex">
 
 {{-- SIDEBAR --}}
-<aside class="w-64 min-h-screen bg-white border-r border-slate-200 flex flex-col fixed top-0 left-0 z-20 shadow-sm" id="sidebar">
+{{-- Fundo escuro atrás do menu no celular --}}
+<div id="sidebar-fundo" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden" onclick="menuLateral(false)"></div>
+
+<aside class="w-64 max-w-[85vw] h-screen h-[100dvh] bg-white border-r border-slate-200 flex flex-col fixed top-0 left-0 z-40 shadow-sm -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
     {{-- Logo --}}
     <div class="h-16 flex items-center gap-3 px-6 border-b border-slate-100">
         <div class="w-8 h-8 rounded-lg bg-brand-900 flex items-center justify-center">
@@ -78,20 +85,23 @@
 </aside>
 
 {{-- MAIN --}}
-<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<div class="flex-1 lg:ml-64 flex flex-col min-h-screen min-w-0 w-full">
     {{-- Top bar --}}
-    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
-        <div>
-            <h1 class="font-bold text-slate-900 text-lg">@yield('page-title', '')</h1>
+    <header class="min-h-16 py-2 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 px-4 lg:px-8 sticky top-0 z-20">
+        <button type="button" onclick="menuLateral(true)" class="lg:hidden -ml-1 mr-1 w-10 h-10 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100" aria-label="Abrir menu">
+            <span class="ms">menu</span>
+        </button>
+        <div class="flex-1 min-w-0">
+            <h1 class="font-bold text-slate-900 text-base lg:text-lg truncate">@yield('page-title', '')</h1>
             <p class="text-xs text-slate-400">@yield('page-subtitle', '')</p>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 lg:gap-3">
             @yield('header-actions')
         </div>
     </header>
 
     {{-- Alerts --}}
-    <div class="px-8 pt-4">
+    <div class="px-4 lg:px-8 pt-4">
         @if(session('success'))
         <div class="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-3 text-sm font-medium mb-4 animate-in">
             <span class="ms ms-fill text-emerald-500">check_circle</span>
@@ -115,12 +125,20 @@
     </div>
 
     {{-- Content --}}
-    <main class="flex-1 px-8 pb-12">
+    <main class="flex-1 px-4 lg:px-8 pb-12 min-w-0">
         @yield('content')
     </main>
 </div>
 
 @yield('modals')
+<script>
+    // Menu lateral vira gaveta no celular (abre pelo botão ☰ do topo).
+    function menuLateral(abrir) {
+        document.getElementById('sidebar').classList.toggle('-translate-x-full', !abrir);
+        document.getElementById('sidebar-fundo').classList.toggle('hidden', !abrir);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuLateral(false); });
+</script>
 @yield('scripts')
 </body>
 </html>

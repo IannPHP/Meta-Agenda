@@ -1,0 +1,37 @@
+/* Ícones Material Symbols servidos pelo próprio site (antes vinham do Google Fonts e,
+   no celular, apareciam como texto "school", "admin_panel_settings" até a fonte chegar).
+   Material Symbols: Apache License 2.0, Google. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/material-symbols-outlined.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/material-symbols-rounded.woff2) format('woff2');
+}
+.material-symbols-outlined, .material-symbols-rounded, .ms {
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-size: 24px; }
+.material-symbols-rounded { font-family: 'Material Symbols Rounded'; font-size: 24px; }
+/* Enquanto a fonte não chega, esconde o nome do ícone em vez de mostrar o texto. */
+html:not(.icones-ok) .material-symbols-outlined,
+html:not(.icones-ok) .material-symbols-rounded,
+html:not(.icones-ok) .ms { visibility: hidden; max-width: 1.2em; overflow: hidden; }
