@@ -43,7 +43,16 @@
             main table td::before { content: attr(data-l); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; text-align: left; flex-shrink: 0; }
             main table td[data-l=""]::before, main table td:not([data-l])::before { display: none; }
             main table td:not([data-l]), main table td[data-l=""] { justify-content: flex-end; }
-            main table td > * { min-width: 0; }
+            main table td > * { min-width: 0; overflow-wrap: anywhere; }
+            /* 1ª coluna é o título do cartão: sem rótulo, alinhada à esquerda */
+            main table td:first-child { justify-content: flex-start; text-align: left !important; padding-bottom: .5rem !important; }
+            main table td:first-child::before { display: none; }
+        }
+        /* Celular: botões do topo numa linha própria, dividindo a largura */
+        @media (max-width: 1023px) {
+            #acoes-topo { width: 100%; flex-wrap: wrap; }
+            #acoes-topo > * { flex: 1 1 9rem; min-width: 0; justify-content: center; padding: .55rem .5rem !important; font-size: .8rem; white-space: nowrap; }
+            #acoes-topo > * .ms { font-size: 1.15rem; }
         }
         @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .animate-in { animation: fadeIn .25s ease forwards; }
@@ -101,7 +110,7 @@
             <h1 class="font-bold text-slate-900 text-base lg:text-lg truncate">@yield('page-title', '')</h1>
             <p class="text-xs text-slate-400">@yield('page-subtitle', '')</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 lg:gap-3">
+        <div id="acoes-topo" class="flex items-center gap-2 lg:gap-3 empty:hidden">
             @yield('header-actions')
         </div>
     </header>

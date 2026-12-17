@@ -35,9 +35,9 @@ $alocPorDia = $alocacoes->groupBy('dia_semana');
         </div>
         <div class="divide-y divide-slate-50">
             @foreach($alocPorDia[$dia]->sortBy('hora_inicio') as $aloc)
-            <div class="flex items-center gap-4 px-6 py-4 hover:bg-slate-50 transition-colors">
+            <div class="flex items-center gap-3 md:gap-4 px-4 md:px-6 py-4 hover:bg-slate-50 transition-colors">
                 {{-- Horário --}}
-                <div class="flex-shrink-0 w-24 text-center">
+                <div class="flex-shrink-0 w-12 md:w-24 text-center">
                     <p class="text-sm font-bold text-brand-700">{{ substr($aloc->hora_inicio,0,5) }}</p>
                     <div class="w-px h-3 bg-slate-300 mx-auto"></div>
                     <p class="text-xs text-slate-400">{{ substr($aloc->hora_fim,0,5) }}</p>
@@ -49,6 +49,11 @@ $alocPorDia = $alocacoes->groupBy('dia_semana');
                         @foreach($aloc->turmas as $t)
                         <span class="px-2 py-0.5 bg-brand-50 text-brand-700 text-xs font-semibold rounded-full">{{ $t->semestre . ' ' . $t->turno }}</span>
                         @endforeach
+                    </div>
+                    {{-- No celular professor e sala aparecem aqui embaixo --}}
+                    <div class="lg:hidden flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-xs text-slate-500">
+                        <span class="md:hidden inline-flex items-center gap-1"><span class="ms text-slate-400 text-sm">person</span>{{ $aloc->professor->nome ?? '—' }}</span>
+                        <span class="inline-flex items-center gap-1"><span class="ms text-slate-400 text-sm">meeting_room</span>{{ $aloc->sala->nome ?? '—' }}</span>
                     </div>
                 </div>
                 {{-- Professor --}}
@@ -67,7 +72,7 @@ $alocPorDia = $alocacoes->groupBy('dia_semana');
                 </div>
                 @endif
                 {{-- Ações --}}
-                <div class="flex gap-1 flex-shrink-0">
+                <div class="flex flex-col md:flex-row gap-1 flex-shrink-0">
                     <button onclick='openEdit(@json($aloc->load("turmas")))' class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50"><span class="ms">edit</span></button>
                     <button onclick="confirmDelete('{{ route('coord.alocacoes.delete',$aloc->id) }}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"><span class="ms">delete</span></button>
                 </div>
