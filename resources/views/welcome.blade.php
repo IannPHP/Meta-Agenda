@@ -149,12 +149,9 @@
             <span class="material-symbols-outlined text-[#171a4a] dark:text-white" data-icon="school">school</span>
             <h1 class="font-manrope text-[#171a4a] dark:text-white font-black text-xl tracking-tighter"><a href="{{ url('/') }}" title="Ir para a tela inicial" style="color:inherit;text-decoration:none;cursor:pointer">MetaAgenda</a></h1>
         </div>
-        <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
-            <span class="material-symbols-outlined text-slate-500 text-sm" data-icon="person">person</span>
-        </div>
     </header>
 
-    <main class="max-w-container_max_width w-full flex flex-col items-center gap-xl mt-16 pb-24">
+    <main class="max-w-container_max_width w-full flex flex-col items-center gap-xl mt-16 pb-8">
         <section class="text-center space-y-md max-w-2xl px-gutter">
             <h2 class="font-h1 text-h1 text-primary-container tracking-tight">Bem-vindo ao Futuro da <span class="text-secondary">Gestão Acadêmica</span></h2>
             <p class="font-body-lg text-body-lg text-on-surface-variant">Selecione seu perfil de acesso para gerenciar horários, alocações e turmas com eficiência e clareza.</p>
@@ -247,25 +244,6 @@
         </section>
     </main>
 
-    <!-- Bottom nav mobile -->
-    <div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] md:hidden">
-        <div class="flex flex-col items-center justify-center text-[#171a4a] dark:text-[#dbb13b] bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1">
-            <span class="material-symbols-outlined" data-icon="home">home</span>
-            <span class="font-manrope text-[11px] font-medium">Início</span>
-        </div>
-        <div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-            <span class="material-symbols-outlined" data-icon="calendar_add_on">calendar_add_on</span>
-            <span class="font-manrope text-[11px] font-medium">Alocação</span>
-        </div>
-        <div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-            <span class="material-symbols-outlined" data-icon="groups">groups</span>
-            <span class="font-manrope text-[11px] font-medium">Turmas</span>
-        </div>
-        <div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-            <span class="material-symbols-outlined" data-icon="person">person</span>
-            <span class="font-manrope text-[11px] font-medium">Perfil</span>
-        </div>
-    </div>
 </body>
 
 </html>
