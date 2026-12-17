@@ -34,10 +34,16 @@
         .sidebar-link.active .ms { color: #4338ca; }
         input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif !important; }
         .modal-overlay { backdrop-filter: blur(4px); }
-        /* Celular: tabelas largas rolam de lado dentro do cartão em vez de estourar a tela */
-        @media (max-width: 1023px) {
-            main table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            main table th, main table td { white-space: nowrap; }
+        /* Celular: cada linha das tabelas vira um cartão, com o nome da coluna ao lado do valor */
+        @media (max-width: 767px) {
+            main table, main table tbody, main table tr, main table td { display: block; width: 100%; }
+            main table thead { display: none; }
+            main table tr { padding: .75rem 1rem; border-bottom: 1px solid #f1f5f9; }
+            main table td { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .3rem 0 !important; text-align: right !important; }
+            main table td::before { content: attr(data-l); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; text-align: left; flex-shrink: 0; }
+            main table td[data-l=""]::before, main table td:not([data-l])::before { display: none; }
+            main table td:not([data-l]), main table td[data-l=""] { justify-content: flex-end; }
+            main table td > * { min-width: 0; }
         }
         @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .animate-in { animation: fadeIn .25s ease forwards; }
@@ -138,6 +144,17 @@
         document.getElementById('sidebar-fundo').classList.toggle('hidden', !abrir);
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuLateral(false); });
+    // Põe o nome da coluna em cada célula (usado no celular, onde a tabela vira cartões).
+    document.querySelectorAll('main table').forEach(function (t) {
+        var nomes = Array.from(t.querySelectorAll('thead th')).map(function (th) { return th.innerText.trim(); });
+        t.querySelectorAll('tbody tr').forEach(function (tr) {
+            Array.from(tr.children).forEach(function (td, i) {
+                if (td.colSpan > 1) return;
+                var n = nomes[i] || '';
+                td.setAttribute('data-l', /^a[cç][oõ]es$/i.test(n) ? '' : n);
+            });
+        });
+    });
 </script>
 @yield('scripts')
 </body>
