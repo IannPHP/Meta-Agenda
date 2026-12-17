@@ -11,6 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // No servidor o site fica atrás de um proxy com HTTPS (Caddy): confiar nele
+        // para os links e formulários saírem em https.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin.only' => \App\Http\Middleware\EnsureIsAdmin::class,
         ]);

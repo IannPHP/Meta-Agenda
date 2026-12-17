@@ -1,0 +1,26 @@
+# Uso no servidor (VPS), junto com o docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# O site só escuta em 127.0.0.1:8201; o proxy (Caddy) publica em HTTPS.
+# Senhas e endereço vêm do arquivo .env.prod (fora do Git).
+services:
+  app:
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${AGENDA_URL:-https://agenda.codexbox.tech}
+      DB_PASSWORD: ${AGENDA_DB_PASSWORD:?defina AGENDA_DB_PASSWORD no .env.prod}
+
+  web:
+    ports: !override
+      - "127.0.0.1:${AGENDA_HTTP_PORT:-8201}:80"
+
+  db:
+    environment:
+      MYSQL_PASSWORD: ${AGENDA_DB_PASSWORD:?defina AGENDA_DB_PASSWORD no .env.prod}
+      MYSQL_ROOT_PASSWORD: ${AGENDA_DB_ROOT_PASSWORD:?defina AGENDA_DB_ROOT_PASSWORD no .env.prod}
+    ports: !reset []
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
