@@ -2,6 +2,8 @@
 <html class="light" lang="pt-BR">
 <head>
     <meta charset="utf-8" />
+    <title>MetaAgenda</title>
+    @include('partials.meta')
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
