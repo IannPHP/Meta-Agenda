@@ -24,5 +24,24 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('login.coordenador'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Endereços que só aceitam envio de formulário (buscar, sair, salvar...) davam
+        // "405 Method Not Allowed" quando abertos direto, ao atualizar a página ou voltar
+        // no celular. Em vez do erro, leva para a tela certa daquela área.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException $e, \Illuminate\Http\Request $request) {
+            if (! $request->isMethod('GET') && ! $request->isMethod('HEAD')) {
+                return null;
+            }
+            $partes = explode('/', trim($request->path(), '/'));
+            $area = $partes[0] ?? '';
+            $destino = match ($area) {
+                'aluno' => session('turma_id') ? '/aluno/dashboard' : '/aluno',
+                'professor' => session('professor_id') ? '/professor/dashboard' : '/professor',
+                'coordenador' => isset($partes[1]) ? '/coordenador/'.$partes[1] : '/coordenador/dashboard',
+                'admin' => '/admin/dashboard',
+                'login' => '/login/coordenador',
+                default => '/',
+            };
+
+            return redirect($destino);
+        });
     })->create();
